@@ -1,0 +1,23 @@
+[project]
+name = "comp-3411-final-project"
+version = "0.1.0"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Luis M. B. Varona", email = "lbvarona@mta.ca" }]
+dependencies = [
+    "disba>=0.7",
+    "loguru>=0.7",
+    "matplotlib>=3.10",
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "seaborn>=0.13",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "ruff>=0.17,<0.18",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
