@@ -1,0 +1,350 @@
+\documentclass[xcolor=svgnames]{beamer}
+\usetheme{Madrid}
+%\useoutertheme{miniframes} % Alternatively: miniframes, infolines, split
+\useinnertheme{circles}
+
+\usepackage{mathpazo}
+
+\usepackage{xurl}
+
+%Define the colurs
+\definecolor{Champagne}{RGB}{253, 235, 191}
+\definecolor{RoseQuartz}{RGB}{243, 184, 183}
+\definecolor{BlueGray}{RGB}{85, 104, 144}
+\definecolor{Black}{RGB}{31, 32, 32}
+
+\definecolor{PrussianBlue}{RGB}{0, 51, 102}
+\definecolor{LincolnGreen}{RGB}{25, 89, 5}
+\definecolor{SapphireSplendour}{RGB}{36, 37, 185}
+\definecolor{DeepBlue}{rgb}{0.0, 0.2, 0.4}
+
+\renewcommand{\emph}[1]{\textcolor{DeepBlue}{\textbf{#1}}}
+\newcommand{\presenter}[1]{\textcolor{SapphireSplendour}{\textbf{#1}}}
+
+%Instead of using \usecolortheme define yours
+\setbeamercolor{structure}{fg=BlueGray}
+\setbeamercolor{palette primary}{bg=RoseQuartz,fg=Black}
+\setbeamercolor{palette secondary}{bg=Champagne,fg=Black}
+\setbeamercolor{palette tertiary}{bg=BlueGray,fg=white}
+
+%Title page things
+\setbeamercolor{title}{bg=RoseQuartz,fg=Black}
+\setbeamerfont{title}{series=\bfseries}
+\title[Fall 2026 Final Project (COMP 3411-A)]{Final Project: Finding Rayleigh-Wave Modes in Soil Profiles via Eigenvalue Tracking}
+\author[Luis M.~B.~Varona]{\emph{Luis M.~B.~Varona}}
+\institute[MtA]{
+  COMP/MATH/PHYS 3411-A: Numerical Analysis\\
+  Dr.~Catherine Lovekin\\
+  Mount Allison University
+}
+\date[4 December 2026]{4 December 2026}
+\titlegraphic{\vspace*{-0.4cm}\includegraphics[width=4cm]{assets/mta_logo.png}}
+\setbeamertemplate{navigation symbols}{} %For clearing the symbols at the bottom
+
+%Itemize color and shape change
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[circle]
+\setbeamercolor{itemize item}{fg=LincolnGreen}
+\setbeamercolor{itemize subitem}{fg=SapphireSplendour}
+
+%Enumerate color change
+\setbeamercolor{item projected}{fg=white,bg=DarkMagenta}
+
+%Frame Title Change
+\setbeamercolor{frametitle}{fg=Black,bg=RoseQuartz}
+\setbeamerfont{frametitle}{series=\mdseries,parent=structure}
+
+
+%Theorems and blocks
+\setbeamercolor{block title}{use=structure,fg=Black,bg=RoseQuartz}
+\setbeamercolor{block body}{use=structure,fg=black,bg=white}
+\addtobeamertemplate{block begin}{%
+		\setlength{\textwidth}{0.9\textwidth}%
+}{}
+
+\usepackage[safe]{tipa}
+
+\usepackage{ragged2e} %For justifying the text
+\justifying
+
+\usepackage[skins,theorems]{tcolorbox} %colored boxes for equations
+\tcbset{highlight math style={enhanced,colframe=Black,colback=Champagne,arc=0pt,boxrule=1pt}}
+
+\usepackage{amssymb} %Symbols from the American Mathemetical Society
+\usepackage{amsmath} %Equations
+\usepackage{mathtools} %Extention to amsmath
+\usepackage{mathrsfs} %For curly L in Cartan's equation
+\usepackage{dsfont}
+\usepackage{physics} %For abs
+
+\usepackage{caption} %for captions
+
+\setbeamerfont{footnote}{size=\scriptsize}
+
+% nice-looking footnotes in slides
+\usepackage[absolute,overlay]{textpos}
+\newenvironment{reference}[2]{%
+  \begin{textblock*}{\textwidth}(#1,#2)
+  \footnotesize\it\bgroup\color{DeepBlue}}{\egroup
+\end{textblock*}}
+
+% shrinks its argument only if it is wider than the line
+\newcommand{\fitwidth}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+
+\def\I{\mathbb{1}}
+\def\O{\mathbb{O}}
+\def\C{\mathbb{C}}
+\def\N{\mathbb{N}}
+\def\Z{\mathbb{Z}}
+\def\Q{\mathbb{Q}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\F{\mathbb{F}}
+
+\def\B{\mathcal{B}}
+\def\D{\mathcal{D}}
+\def\Ein{\mathcal{E}}
+\def\K{\mathcal{K}}
+\def\Lin{\mathcal{L}}
+\def\M{\mathcal{M}}
+\def\Sin{\mathcal{S}}
+\def\U{\mathcal{U}}
+\def\V{\mathcal{V}}
+\def\W{\mathcal{W}}
+\def\X{\mathcal{X}}
+\def\Y{\mathcal{Y}}
+
+\def\a{\mathbf{a}}
+\def\b{\mathbf{b}}
+\def\cc{\mathbf{c}} % To avoid overriding diacritics
+\def\d{\mathbf{d}}
+\def\e{\mathbf{e}}
+\def\p{\mathbf{p}}
+\def\q{\mathbf{q}}
+\def\rr{\mathbf{r}} % To avoid overriding diacritics
+\def\uu{\mathbf{u}} % To avoid overriding diacritics
+\def\vv{\mathbf{v}} % To avoid overriding diacritics
+\def\w{\mathbf{w}}
+\def\x{\mathbf{x}}
+\def\y{\mathbf{y}}
+\def\z{\mathbf{z}}
+\def\0{\mathbf{0}}
+\def\1{\mathbf{1}}
+
+\makeatletter
+\renewcommand{\enumerate}{%
+  \ifnum\@enumdepth>3\relax\@toodeep\else
+    \advance\@enumdepth\@ne
+    \edef\@enumctr{enum\romannumeral\the\@enumdepth}%
+    \advance\@itemdepth\@ne
+  \fi
+  \beamer@computepref\@enumdepth
+  \edef\beamer@enumtempl{enumerate \beameritemnestingprefix item}%
+  \@ifnextchar[{\beamer@@enum@}{\beamer@enum@}}
+\renewcommand{\beamer@computepref}[1]{%
+  \let\beameritemnestingprefix\@empty
+  \ifcase#1\or\or\def\beameritemnestingprefix{sub}\or\def\beameritemnestingprefix{subsub}\or\def\beameritemnestingprefix{subsub}\else\@toodeep\fi}
+\setlength{\leftmarginiv}{\leftmarginiii}
+\def\@listiv{\@listiii\leftmargin\leftmarginiv}
+\renewcommand{\insertsubenumlabel}{\alph{enumii}}
+\renewcommand{\insertsubsubenumlabel}{\ifnum\@enumdepth>3 \Alph{enumiv}\else\roman{enumiii}\fi}
+\makeatother
+
+
+\begin{document}
+
+{
+    \setbeamertemplate{footline}{} %deleting the slide number from the title page
+    \begin{frame}
+        \vspace*{-0.8cm}
+        \titlepage
+        \begin{textblock*}{3.2cm}(0.7cm,6.2cm)
+            \includegraphics[height=1.6cm]{assets/pusheen_reading.png}
+        \end{textblock*}
+        \begin{textblock*}{3.4cm}(9.36cm,5.5cm)
+            \includegraphics[height=2.4cm]{assets/pusheen_bear_nap.png}
+        \end{textblock*}
+    \end{frame}
+}
+\addtocounter{framenumber}{-1}	%resetting the counting for the slides
+
+\begin{frame}{What Are Soil Profiles?}
+    \begin{itemize}
+        \item \emph{Soil profile}: stack of flat horizontal layers with a \emph{half-space} at the very bottom (all idealized to have constant properties)\vspace*{0.1cm}
+        \item Each layer has \emph{thickness} $h$ (ignored for half-space), \emph{density} $\rho$, speed $V_P$ for \emph{``parallel''} motion, and speed $V_S$ for \emph{``perpendicular''} motion\vspace*{0.1cm}
+        \item I am using~\cite[Model~1]{PWC26}: 3 layers over a half-space, with $V_S$ ranging from $180$~m/s in the top layer to $600$~m/s in the half-space
+    \end{itemize}
+    \vspace*{-0.1cm}
+    \begin{figure}
+        \centering
+        \includegraphics[height=4.0cm]{assets/KR81_fig2a.png}
+        \caption{A soil profile with three layers over a half-space~\cite[Fig.~2a]{KR81}.}
+    \end{figure}
+    \vspace*{-0.3cm}
+\end{frame}
+
+\begin{frame}{What Are Surface Waves?}
+    \begin{itemize}
+        \item \emph{Surface waves} travel along the ground's surface and propagate through \emph{all} layers simultaneously\vspace*{0.1cm}
+        \item \emph{Rayleigh waves} have both \emph{push-pull} and \emph{up-and-down} motion\vspace*{0.1cm}
+        \item Rayleigh speeds used by geophysicists for, e.g., subsurface imaging
+    \end{itemize}
+    \vspace*{-0.1cm}
+    \begin{figure}
+        \centering
+        \includegraphics[height=5.0cm]{assets/britannica_seismic_waves.png}
+        \caption{Rayleigh: combination of P and SV (cf. SH, in Love) waves~\cite{Bri26}.}
+    \end{figure}
+    \vspace*{-0.3cm}
+\end{frame}
+
+\begin{frame}{What Are Modes?}
+    \begin{columns}[c]
+        \begin{column}{0.58\textwidth}
+            \begin{itemize}
+                \item Fixing \emph{frequency} $f$, surface waves can only ``sustain'' themselves at certain \emph{speeds} $c$\vspace*{0.1cm}
+                \item Model this with a \emph{stiffness matrix} $K(f, c)$, which is (usually) continuous\vspace*{0.1cm}
+                \item Given vector of \emph{displacements} $\uu$ (for Rayleigh, two entries per boundary), $\mathbf{f} \coloneqq K\uu$ are the \emph{forces} at boundaries\vspace*{0.1cm}
+                \item Self-sustaining $\iff$ no external force---i.e., $\exists \uu \ne \0$ s.t. $K\uu \eqqcolon \mathbf{f} = \0$\vspace*{0.1cm}
+                \item \emph{Modes:} continuous ``dispersion curves'' over which $K$ is singular
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\linewidth]{assets/PWC26_fig1a.png}
+                \caption{The modes of Model 1; two are nearly touching in the red box~\cite[Fig.~1a]{PWC26}.}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Mode-Kissing in Determinant Scanning}
+    \begin{itemize}
+        \item Usual method of \emph{determinant scanning}: fix $f$; step (e.g., $5$~m/s) through speeds $c$; search for \emph{sign flips} in $\det K$ (using IVT)\vspace*{0.1cm}
+        \item The \texttt{disba} package~\cite{Luu24} does this (technically, using a quicker function resembling the determinant)\vspace*{0.1cm}
+        \item \emph{Mode-kissing:} missing sign flips within the same step; e.g., near $19.7$~Hz in~\cite[Model~1]{PWC26}
+    \end{itemize}
+    \vspace*{-0.15cm}
+    \begin{figure}
+        \centering
+        \includegraphics[height=4.1cm]{assets/illustration.png}
+        \caption{A (made-up) example with two modes within a step.}
+    \end{figure}
+    \vspace*{-0.3cm}
+\end{frame}
+
+\begin{frame}{Alternative: LU + Brent's + Bisection}
+    Instead, what if we track the smallest-magnitude \emph{eigenvalue} of $K$?\vfill
+    \begin{itemize}
+        \item Even when steps are too large to see \emph{sign} flips, its \emph{size} gets smaller near modes (and we do still track sign flips!)\vfill
+        \item For each $(f, c)$, run \emph{LU factorization} (with partial pivoting) on $K(f, c)$ to compute $\lambda_{\min}$ with the \emph{inverse power method}\vfill
+        \item When $\lvert \lambda_{\min} \rvert$ flips, perform \emph{bisection} (using \texttt{scipy}) to narrow down\vfill
+        \item When $\lvert \lambda_{\min} \rvert$ dips without flipping, use \emph{Brent's} (with \texttt{scipy} again)\vfill
+        \begin{itemize}
+            \item Use final result as a candidate and also record all intermediate $\lvert \lambda_{\min} \rvert$'s, bisecting between any flipping neighbours as above\vfill
+        \end{itemize}
+        \item Filter to speeds where $\lvert \lambda_{\min} \rvert / \lvert \lambda_{\max} \rvert \le 10^{-10}$ (plain \emph{power method})\vfill
+        \begin{itemize}
+            \item This ensures they are true modes (IVT on $\lvert \lambda_{\min} \rvert$ does not apply because \emph{which} eigenvalue is smallest may change)\vfill
+            \item (As \texttt{disba} does, also merge speeds within relative error of $10^{-6}$)\vfill
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Results on~\cite[Model~1]{PWC26} (Pt.~1)}
+    \begin{itemize}
+        \item The paper used \emph{$1000$ frequencies} from $1$ to $100$~Hz; did the same with both my method and \texttt{disba}\vspace*{0.1cm}
+        \begin{itemize}
+            \item (Speeds in the last cell below $V_S = 600$~m/s were not counted, since \texttt{disba} exhibits weird behaviour there with its default settings)
+        \end{itemize}
+    \end{itemize}
+    \vspace*{-0.1cm}
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth, height=0.58\textheight, keepaspectratio]{assets/PWC26_model1_speeds.png}
+        \caption{I successfully found speeds \texttt{disba} missed due to mode-kissing!}
+    \end{figure}
+    \vspace*{-0.3cm}
+\end{frame}
+
+\begin{frame}{Results on~\cite[Model~1]{PWC26} (Pt.~2)}
+    \begin{itemize}
+        \item I suspect most of my misses come from tracking only $\lambda_{\min}$---\emph{other eigenvalues} can flip sign as well\vspace*{0.15cm}
+        \item Also, \texttt{disba} took under $5$ seconds vs. my method's ${\approx} 21$ minutes (largely because I \emph{hand-coded} LU and the power methods in pure Python, and \texttt{disba} is \texttt{numba}-accelerated)
+    \end{itemize}
+    \vspace*{-0.1cm}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.53\textwidth]{assets/PWC26_model1_closeup.png}\hfill
+        \includegraphics[width=0.45\textwidth]{assets/PWC26_model1_totals.png}
+        \caption{Left: mode-kissing near $19.7$~Hz. Right: totals found by each method.}
+    \end{figure}
+    \vspace*{-0.3cm}
+\end{frame}
+
+\begin{frame}{Extra Validation on~\cite[Model~LOH]{FGM+20}}
+    \begin{itemize}
+        \item \texttt{disba} already serves as \emph{validation}, but for extra certainty,~\cite[Fig.~7]{FGM+20} publishes verified modes (dense root search on a fine grid)\vspace*{0.1cm}
+        \item Model is a single layer over a half-space with 9 speeds (technically, $1 / c$) recorded at $56.00$, $57.25$, and $58.00$~Hz to $4$ decimal places\vspace*{0.1cm}
+        \item I verified that my method matches to \emph{$4$ significant figures}!
+    \end{itemize}
+    \vspace*{-0.1cm}
+    \begin{figure}
+        \centering
+        \includegraphics[height=4.5cm]{assets/naomi_sleepy_rats_comp.jpg}
+        \caption{My friend Naomi's rats: \emph{Parsnip} (left), \emph{Arugula} (middle), and \emph{Clove}.}
+    \end{figure}
+    \vspace*{-0.3cm}
+\end{frame}
+
+\begin{frame}{Future Work}
+    \begin{enumerate}
+        \item Count \emph{total} number of eigenvalues that are negative at each speed; see, e.g.,~\cite{WW71}\vspace*{0.1cm}
+        \item Implement a \emph{banded LU}---useful on larger profiles like in~\cite{HT17}---and use a faster language and/or prebuilt libraries\vspace*{0.1cm}
+        \item Compare against other methods that also track size rather than only sign (table taken from my repository's \texttt{README.md}):
+    \end{enumerate}
+    \vspace*{0.1cm}
+    {
+        \tiny
+        \renewcommand{\arraystretch}{1.3}
+        \centering
+        \begin{tabular}{|p{2.5cm}|p{3.3cm}|p{4.3cm}|}
+            \hline
+            \emph{Method} & \emph{Measure evaluated} & \emph{My method's advantage} \\
+            \hline
+            \RaggedRight Global matrix method~\cite{Low95} & Absolute value of the determinant & \RaggedRight For larger matrices, the absolute value of the determinant can be blown up by many large eigenvalues even when one eigenvalue is close to zero, which my method does not suffer from \\
+            \hline
+            \RaggedRight Boundary integral--normal mode method~\cite{Kes96} & \RaggedRight Smallest singular value (how close a matrix is to singular, as a number that is never negative) & \RaggedRight I track both sign and size, so I can (once improved) track both sign changes and dips (they track only dips) \\
+            \hline
+            \RaggedRight Reciprocal condition number method~\cite{Hal23} & \RaggedRight Reciprocal condition number (one over the 1-norm of the matrix times the 1-norm of its inverse) & Same as above \\
+            \hline
+            \RaggedRight Quadratic extrema interpolation~\cite{PWC26} & \RaggedRight A very complicated scalar function I do not fully understand yet & \RaggedRight Unclear (need to read it further - this is also the paper whose profile model I used, by the way) \\
+            \hline
+        \end{tabular}
+        \par
+    }
+\end{frame}
+
+\begin{frame}{Thank you for listening!}
+    \begin{figure}
+        \centering
+        \includegraphics[height=0.73\textheight]{assets/yuki_and_ash_trim.jpg}
+        \caption{My cats, \emph{Yuki} (left) and \emph{Ash}, being sleepy and cute. \textless3}
+    \end{figure}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+    \setbeamertemplate{bibliography item}[text]
+    \setbeamercolor{bibliography item}{fg=DeepBlue}
+    \setbeamercolor{bibliography entry author}{fg=DeepBlue}
+    \setbeamercolor{bibliography entry title}{fg=black}
+    \setbeamercolor{bibliography entry location}{fg=black}
+    \setbeamercolor{bibliography entry note}{fg=black}
+    \footnotesize
+    \let\emph\textit
+    \bibliographystyle{alpha}
+    \bibliography{refs}
+\end{frame}
+
+\end{document}

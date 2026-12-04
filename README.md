@@ -7,6 +7,8 @@ This is my (Luis M. B. Varona) Fall 2026 final project for *COMP/MATH/PHYS 3411:
 
 By the way, Dr. Lovekin, I really hope you enjoy all the humorous comments *dispersed* (pun intended) throughout this codebase. :)
 
+The slides (including LaTeX source code) used in my project presentation are available, quite predictably, in `slides/`.
+
 ## Project overview
 
 A geophysical soil profile is a stack of horizontal layers (idealized so that they are flat in this formulation) sitting on a "half-space" that extends downward forever. At any given frequency, Rayleigh waves (or any types of waves, really, but I have chosen Rayleigh waves) can only sustain themselves propagating through the profile at certain speeds. I describe the profile with a stiffness matrix that is a function of frequency and speed,[^KR81] and a frequency-speed pair works if and only if the associated stiffness matrix is singular.
